@@ -1,0 +1,64 @@
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    # workflow_dispatch can be started on a branch; only v* tags are published.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Check that the tag matches package.json
+        run: |
+          version="$(jq -r '.version' package.json)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in package.json."
+            exit 1
+          fi
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run lint
+      - run: bun run build
+      - run: bun run type-check
+      - run: bun run test
+      # npm trusted publishing needs npm 11.5.1 or newer
+      - run: npm install -g npm@latest
+      # A version published by hand is skipped. Only "not found" counts as unpublished.
+      - name: Publish unless this version is already on npm
+        run: |
+          name="$(jq -r '.name' package.json)"
+          version="$(jq -r '.version' package.json)"
+          if result="$(npm view "$name@$version" version --json)"; then
+            if [[ "$result" != "\"$version\"" ]]; then
+              echo "::error::Unexpected answer from npm view for $name@$version: $result"
+              exit 1
+            fi
+            echo "$name@$version is already on npm, skipping the publish step."
+          elif [[ "$(jq -r '.error.code' <<<"$result")" == "E404" ]]; then
+            npm publish --access public --provenance
+          else
+            echo "::error::Unable to ask npm whether $name@$version is published."
+            exit 1
+          fi

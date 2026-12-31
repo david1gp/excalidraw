@@ -1,0 +1,95 @@
+{
+  "name": "@adaptive-ds/excalidraw",
+  "version": "0.1.0",
+  "description": "A Result-based TypeScript client library and CLI for Excalidraw drawings on a self-hosted ExcaliDash server.",
+  "keywords": [
+    "excalidraw",
+    "excalidash",
+    "whiteboard",
+    "diagram",
+    "cli",
+    "api-client",
+    "typescript",
+    "result",
+    "valibot",
+    "bun"
+  ],
+  "homepage": "https://github.com/david1gp/excalidraw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/david1gp/excalidraw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/david1gp/excalidraw/issues"
+  },
+  "author": {
+    "name": "David Siewert",
+    "url": "https://david-siewert.com/"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/david1gp"
+  },
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "readme": "README.md",
+  "type": "module",
+  "private": false,
+  "main": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "excalidraw": "dist/cli.js"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "test": "bun test",
+    "test:w": "bun test --watch",
+    "type-check": "bun check",
+    "build": "rm -rf ./dist && tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
+    "deploy": "bash ./ops/deploy.sh",
+    "release": "bash ./ops/release.sh",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script"
+  },
+  "dependencies": {
+    "@stricli/core": "^1.2.5"
+  },
+  "peerDependencies": {
+    "@adaptive-ds/result": ">=0.4.0",
+    "valibot": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.13",
+    "typescript": "^7.1.2"
+  },
+  "imports": {
+    "#result": "@adaptive-ds/result"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
