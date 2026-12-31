@@ -138,6 +138,16 @@ describe("requests", () => {
     }
     expect(requests).toEqual([])
   })
+
+  test("unknown sort values are refused by list and listAll before any request", async () => {
+    const { client, requests } = excalidrawClientFake(() => fakeJson(emptyList))
+    for (const list of [client.drawings.list, client.drawings.listAll]) {
+      for (const options of [{ sortField: "size" }, { sortDirection: "up" }]) {
+        expect(await list(options as any)).toMatchObject({ success: false, code: "validation" })
+      }
+    }
+    expect(requests).toEqual([])
+  })
 })
 
 describe("errors", () => {

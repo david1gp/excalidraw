@@ -1,4 +1,12 @@
 import { buildCommand } from "@stricli/core"
+import {
+  type ExcalidrawDrawingSortField,
+  excalidrawDrawingSortFieldSchema,
+} from "../../client/drawing/excalidrawDrawingSortFieldSchema.js"
+import {
+  type ExcalidrawSortDirection,
+  excalidrawSortDirectionSchema,
+} from "../../client/drawing/excalidrawSortDirectionSchema.js"
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 import { excalidrawCliClientCreate } from "../shared/excalidrawCliClientCreate.js"
 import {
@@ -13,8 +21,8 @@ import { excalidrawCliWholeNumberParse } from "../shared/excalidrawCliWholeNumbe
 type Flags = ExcalidrawCliConnectionFlagValues & {
   readonly search?: string
   readonly collection?: string
-  readonly sort?: "name" | "createdAt" | "updatedAt"
-  readonly direction?: "asc" | "desc"
+  readonly sort?: ExcalidrawDrawingSortField
+  readonly direction?: ExcalidrawSortDirection
   readonly limit?: number
   readonly offset?: number
   readonly all: boolean
@@ -51,8 +59,13 @@ export const excalidrawCliDrawingsListCommand = buildCommand({
         'Only this collection: a collection id, "unfiled" or "trash" (default: everything but the trash)',
         "id",
       ),
-      sort: { kind: "enum", values: ["name", "createdAt", "updatedAt"], optional: true, brief: "Sort field" },
-      direction: { kind: "enum", values: ["asc", "desc"], optional: true, brief: "Sort direction" },
+      sort: { kind: "enum", values: excalidrawDrawingSortFieldSchema.options, optional: true, brief: "Sort field" },
+      direction: {
+        kind: "enum",
+        values: excalidrawSortDirectionSchema.options,
+        optional: true,
+        brief: "Sort direction",
+      },
       limit: {
         kind: "parsed",
         parse: excalidrawCliWholeNumberParse,

@@ -1,4 +1,4 @@
-import { type ExcalidrawConfigValueSource } from "./excalidrawConfigValueSource.js"
+import { type ExcalidrawConfigValueSource } from "./excalidrawConfigValueSourceSchema.js"
 
 export type ExcalidrawConfig = {
   readonly baseUrl: string
