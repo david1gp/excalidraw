@@ -1,6 +1,6 @@
 {
   "name": "@adaptive-ds/excalidraw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Result-based TypeScript client library and CLI for Excalidraw drawings on a self-hosted ExcaliDash server.",
   "keywords": [
     "excalidraw",
