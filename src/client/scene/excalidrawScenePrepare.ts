@@ -1,5 +1,6 @@
 import { createResult } from "#result"
 import { excalidrawElementComplete } from "../element/excalidrawElementComplete.js"
+import { excalidrawElementIndexAssign } from "../element/excalidrawElementIndexAssign.js"
 import { type ExcalidrawElementInput } from "../element/excalidrawElementInputSchema.js"
 import { excalidrawElementLinkWarnings } from "../element/excalidrawElementLinkWarnings.js"
 import { excalidrawErrorCreate } from "../error/excalidrawErrorCreate.js"
@@ -35,7 +36,7 @@ export async function excalidrawScenePrepare(
   return createResult({
     inputs,
     body: {
-      elements: inputs.map(excalidrawElementComplete),
+      elements: excalidrawElementIndexAssign(inputs.map(excalidrawElementComplete)),
       ...(cleaned === undefined ? {} : { appState: cleaned.appState }),
       ...(inlined === undefined ? {} : { files: inlined.data }),
     },

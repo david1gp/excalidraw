@@ -8,6 +8,7 @@ import { excalidrawSceneFilesInline } from "../scene/excalidrawSceneFilesInline.
 import { excalidrawSceneParse } from "../scene/excalidrawSceneParse.js"
 import { excalidrawElementChange } from "./excalidrawElementChange.js"
 import { excalidrawElementComplete } from "./excalidrawElementComplete.js"
+import { excalidrawElementIndexAssign } from "./excalidrawElementIndexAssign.js"
 import { excalidrawElementLinkWarnings } from "./excalidrawElementLinkWarnings.js"
 import { excalidrawElementMerge } from "./excalidrawElementMerge.js"
 
@@ -51,7 +52,7 @@ export async function excalidrawElementUpsert(
         byId.set(element.id, existing ? excalidrawElementMerge(existing, element) : excalidrawElementComplete(element))
       }
       // A Map keeps the old order and appends new elements.
-      return createResult([...byId.values()])
+      return createResult(excalidrawElementIndexAssign([...byId.values()]))
     },
     inlined?.data,
   )

@@ -39,7 +39,7 @@ describe("elements", () => {
     expect(body.elements[0].updated).toBeGreaterThan(1)
     expect(body.elements[1]).toMatchObject({ text: "Longer text", originalText: "Longer text", version: 3 })
     expect(body.elements[1].width).toBeGreaterThan(36)
-    expect(body.elements[2]).toEqual(gone)
+    expect(body.elements[2]).toEqual({ ...gone, index: expect.any(String) })
     expect(result.success && result.data.elementIds.length).toBe(3)
   })
 

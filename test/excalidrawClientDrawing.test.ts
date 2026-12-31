@@ -198,14 +198,14 @@ describe("replacing a scene", () => {
       expect(requests[1]!.body.version).toBe(3)
       const sent = new Map<string, any>(requests[1]!.body.elements.map((element: any) => [element.id, element]))
       expect(sent.size).toBe(6)
-      expect(sent.get("same")).toEqual(same)
+      expect(sent.get("same")).toEqual({ ...same, index: expect.any(String) })
       expect(sent.get("changed")).toMatchObject({ x: 50, version: 7 })
       expect(sent.get("changed").versionNonce).not.toBe(12)
       expect(sent.get("changed").updated).toBeGreaterThan(1)
       expect(sent.get("back")).toMatchObject({ version: 6 })
-      expect(sent.get("back").isDeleted).toBeUndefined()
+      expect(sent.get("back").isDeleted).toBe(false)
       expect(sent.get("missing")).toMatchObject({ isDeleted: true, version: 3 })
-      expect(sent.get("gone")).toEqual(gone)
+      expect(sent.get("gone")).toEqual({ ...gone, index: expect.any(String) })
     }
   })
 

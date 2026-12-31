@@ -8,6 +8,7 @@ export const excalidrawStoredElementSchema = v.looseObject({
   isDeleted: v.nullish(v.boolean()),
   fileId: v.nullish(v.string()),
   seed: v.optional(v.unknown()),
+  index: v.optional(v.unknown()),
   containerId: v.optional(v.unknown()),
   frameId: v.optional(v.unknown()),
   boundElements: v.optional(v.unknown()),

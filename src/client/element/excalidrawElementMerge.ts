@@ -1,4 +1,5 @@
 import { excalidrawElementComplete } from "./excalidrawElementComplete.js"
+import { excalidrawElementLineHeight } from "./excalidrawElementLineHeight.js"
 import { type ExcalidrawElementInput } from "./excalidrawElementInputSchema.js"
 import { excalidrawElementTextSize } from "./excalidrawElementTextSize.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
@@ -14,8 +15,16 @@ export function excalidrawElementMerge(
 
   if (merged.type === "text") {
     if (input.text != null && input.originalText === undefined) merged.originalText = input.text
+    // Another font has another line height.
+    if (input.fontFamily != null && input.fontFamily !== existing.fontFamily && input.lineHeight == null) {
+      merged.lineHeight = excalidrawElementLineHeight(input.fontFamily)
+    }
     if (input.text != null || input.fontSize != null) {
-      const size = excalidrawElementTextSize(String(merged.text ?? ""), Number(merged.fontSize ?? 20))
+      const size = excalidrawElementTextSize(
+        String(merged.text ?? ""),
+        Number(merged.fontSize ?? 20),
+        Number(merged.lineHeight ?? excalidrawElementLineHeight(merged.fontFamily)),
+      )
       if (input.width === undefined) merged.width = size.width
       if (input.height === undefined) merged.height = size.height
     }
