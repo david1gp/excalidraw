@@ -45,7 +45,8 @@ bunx excalidraw --help
 
 ## Quick start
 
-**1. Create an API key.** In the ExcaliDash web UI, open **Settings** in the sidebar. In the **API Keys** section,
+**1. Create an API key.** In the ExcaliDash web UI, open the account menu (your name, bottom left) and select
+**Settings**. In the **API Keys** section,
 enter a name, pick the scopes and select **Create API Key**. Copy the key right away. It starts with `exd_` and is
 shown only once. API keys exist only on servers with authentication enabled.
 
@@ -74,7 +75,8 @@ excalidraw drawings create --name "First drawing" --file - <<'JSON'
 JSON
 ```
 
-The command prints the metadata of the new drawing, including its `id` and `version`. Open it in the web UI.
+The command prints the metadata of the new drawing, including its `id`, `version` and `url`. Open the `url` in your
+browser.
 
 ## Commands
 
@@ -110,6 +112,10 @@ The command prints the metadata of the new drawing, including its `id` and `vers
 `--all` fetches every page and cannot be combined with `--limit` or `--offset`. Without `--collection`, the trash
 is left out.
 
+`drawings create` and `drawings duplicate` print a `url` field, `<base URL>/editor/<id>`. `drawings export --output`
+prints `{"path": ...}`; without `--output` the file goes to stdout. `collections list` also shows the built-in "Trash"
+entry, with the id `trash`.
+
 All commands that contact a server, and `config show`, accept `--base-url`, `--profile`, `--env-file` and
 `--timeout <seconds>`. Without `--timeout`, reads wait 30 seconds and writes 5 minutes. A write that times out or gets a
 `5xx` answer may have been applied, so check before you repeat it. `drawings create`, `update`, `duplicate`, `export` and
@@ -124,11 +130,14 @@ You don't need to write complete Excalidraw elements. Each new element needs a `
 `ellipse`, `diamond`, `text`, `arrow`, `line`, `freedraw`, `image` or `frame`. Give it `x`, `y`, `width` and
 `height`. Missing values that the editor needs are filled in:
 
-- `id`, `version`, `versionNonce`, `updated` and `seed`
+- `id`, `version`, `versionNonce`, `updated`, `seed` and the order key `index`
+- every other default the editor would add on load: `opacity`, colors, stroke, fill, `angle`, `roughness`, groups and
+  so on, and the fields of the type, such as `lineHeight` of text or the arrowheads of an `arrow`
 - for text: `fontSize` 20, `fontFamily` 5 and an estimated size
 - for `arrow`, `line` and `freedraw`: `points`, taken from `width` and `height`
 
-Values you give are kept. Images go into `files`, with an `image` element whose `fileId` is the key:
+An open editor takes elements over as they are, so incomplete ones would be invisible there. Values you give are kept;
+only an `index` that contradicts the order of the elements is replaced. Images go into `files`, with an `image` element whose `fileId` is the key:
 
 ```json
 {
@@ -167,7 +176,9 @@ repeats up to three times, then reports the conflict. Renaming and moving neithe
 
 The new scene is compared with the stored one, so that open editors take it: changed elements get a higher
 `version`, stored elements that are missing from the file are kept as `isDeleted: true`, and unchanged elements stay
-as they are.
+as they are. An open editor shows the change without a reload. If elements were added or removed, ExcaliDash 0.8.0
+then saves the scene once itself, which raises the version of the drawing, so read `version` again before the next
+replacement.
 
 ### Element edits
 
@@ -282,7 +293,8 @@ if (!created.success) {
 }
 ```
 
-The client has `health`, `drawings`, `elements`, `collections` and `files`. Errors have a `code`: `unauthorized`,
+The client has `health`, `drawings`, `elements`, `collections` and `files`. `excalidrawDrawingUrl(baseUrl, id)` gives
+the address of a drawing in the web UI. Errors have a `code`: `unauthorized`,
 `forbidden`, `notFound`, `conflict`, `validation`, `rateLimited`, `server`, `network` or `invalidResponse`. They also
 carry `statusCode`, and `currentVersion` for conflicts. The options `fetch`, `timeoutMs` (default 30 seconds
 for reads, 5 minutes for writes) and `remoteFileOrigins` are optional.
