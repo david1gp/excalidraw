@@ -51,7 +51,8 @@ jobs:
           name="$(jq -r '.name' package.json)"
           version="$(jq -r '.version' package.json)"
           if result="$(npm view "$name@$version" version --json)"; then
-            if [[ "$result" != "\"$version\"" ]]; then
+            # npm 11 answers with a string, npm 12 with an array.
+            if [[ "$(jq --arg v "$version" '. == $v or . == [$v]' <<<"$result")" != "true" ]]; then
               echo "::error::Unexpected answer from npm view for $name@$version: $result"
               exit 1
             fi
