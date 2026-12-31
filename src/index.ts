@@ -10,6 +10,7 @@ export type { ExcalidrawDrawing } from "./client/drawing/excalidrawDrawingSchema
 export type { ExcalidrawDrawingSortField } from "./client/drawing/excalidrawDrawingSortFieldSchema.js"
 export { excalidrawDrawingSortFieldSchema } from "./client/drawing/excalidrawDrawingSortFieldSchema.js"
 export type { ExcalidrawDrawingSummary } from "./client/drawing/excalidrawDrawingSummarySchema.js"
+export { excalidrawDrawingUrl } from "./client/drawing/excalidrawDrawingUrl.js"
 export type { ExcalidrawSortDirection } from "./client/drawing/excalidrawSortDirectionSchema.js"
 export { excalidrawSortDirectionSchema } from "./client/drawing/excalidrawSortDirectionSchema.js"
 export type { ExcalidrawDrawingUpdateOptions } from "./client/drawing/excalidrawDrawingUpdate.js"

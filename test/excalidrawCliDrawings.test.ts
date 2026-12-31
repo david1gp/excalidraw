@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "bun:test"
 import { readFile, readdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { excalidrawCliFake } from "./excalidrawCliFake.js"
-import { fakeDrawing, fakeJson } from "./excalidrawClientFake.js"
+import { fakeDrawing, fakeJson, fakeSite } from "./excalidrawClientFake.js"
 
 let fake: Awaited<ReturnType<typeof excalidrawCliFake>>
 afterEach(() => fake.remove())
@@ -50,7 +50,10 @@ test("create without a file makes an empty drawing, with a file or stdin it send
 
   const path = join(fake.directory, "scene.excalidraw")
   await writeFile(path, scene)
-  expect((await fake.cli(["drawings", "create", "--file", path])).json().id).toBe("d1")
+  expect((await fake.cli(["drawings", "create", "--file", path])).json()).toMatchObject({
+    id: "d1",
+    url: `${fakeSite}/editor/d1`,
+  })
 
   const input = JSON.stringify({ elements: [{ type: "rectangle", link: "ftp://x" }] })
   const piped = await fake.cli(["drawings", "create", "--file", "-"], { stdin: input })
@@ -124,7 +127,7 @@ test("restore moves a trashed drawing into the given collection", async () => {
 test("duplicate creates a copy under the given name and collection", async () => {
   fake = await excalidrawCliFake((request) => fakeJson(fakeDrawing(request.method === "POST" ? { id: "d2" } : {})))
   const result = await fake.cli(["drawings", "duplicate", "d1", "--name", "Copy", "--collection", "c1"])
-  expect(result.json().id).toBe("d2")
+  expect(result.json()).toMatchObject({ id: "d2", url: `${fakeSite}/editor/d2` })
   expect(fake.requests[1]!.body).toMatchObject({ name: "Copy", collectionId: "c1" })
 })
 

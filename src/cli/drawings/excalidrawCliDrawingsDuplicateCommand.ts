@@ -1,4 +1,5 @@
 import { buildCommand } from "@stricli/core"
+import { excalidrawDrawingUrl } from "../../client/drawing/excalidrawDrawingUrl.js"
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 import { excalidrawCliAllowFileOriginFlag } from "../shared/excalidrawCliAllowFileOriginFlag.js"
 import { excalidrawCliClientCreate } from "../shared/excalidrawCliClientCreate.js"
@@ -28,7 +29,9 @@ export const excalidrawCliDrawingsDuplicateCommand = buildCommand({
     })
     if (!copy.success) return excalidrawCliFail(this, copy)
     excalidrawCliWarningsWrite(this, copy.data.warnings)
-    excalidrawCliJsonWrite(this, copy.data.drawing)
+    const url = excalidrawDrawingUrl(created.data.client.baseUrl, copy.data.drawing.id)
+    if (!url.success) return excalidrawCliFail(this, url)
+    excalidrawCliJsonWrite(this, { ...copy.data.drawing, url: url.data })
   },
   parameters: {
     flags: {
@@ -41,6 +44,6 @@ export const excalidrawCliDrawingsDuplicateCommand = buildCommand({
   },
   docs: {
     brief: "Copy a drawing including its images",
-    fullDescription: "Creates a copy that owns its images and prints the new drawing's metadata.",
+    fullDescription: "Creates a copy that owns its images and prints the new drawing's metadata and url.",
   },
 })

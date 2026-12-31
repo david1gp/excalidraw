@@ -1,4 +1,5 @@
 import { buildCommand } from "@stricli/core"
+import { excalidrawDrawingUrl } from "../../client/drawing/excalidrawDrawingUrl.js"
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 import { excalidrawCliAllowFileOriginFlag } from "../shared/excalidrawCliAllowFileOriginFlag.js"
 import { excalidrawCliClientCreate } from "../shared/excalidrawCliClientCreate.js"
@@ -33,7 +34,9 @@ export const excalidrawCliDrawingsCreateCommand = buildCommand({
     })
     if (!drawing.success) return excalidrawCliFail(this, drawing)
     excalidrawCliWarningsWrite(this, drawing.data.warnings)
-    excalidrawCliJsonWrite(this, drawing.data.drawing)
+    const url = excalidrawDrawingUrl(created.data.client.baseUrl, drawing.data.drawing.id)
+    if (!url.success) return excalidrawCliFail(this, url)
+    excalidrawCliJsonWrite(this, { ...drawing.data.drawing, url: url.data })
   },
   parameters: {
     flags: {
@@ -50,7 +53,7 @@ export const excalidrawCliDrawingsCreateCommand = buildCommand({
   docs: {
     brief: "Create a drawing",
     fullDescription: [
-      "Creates a drawing, empty without --file, and prints its metadata (id, version, ...).",
+      "Creates a drawing, empty without --file, and prints its metadata (id, version, url, ...).",
       'Every element needs a "type" (rectangle, ellipse, diamond, text, arrow, line, freedraw, image, frame);',
       "give x, y, width, height. Missing id, version, seed, text size and arrow points are filled in.",
       'Images go into "files": {"<fileId>":{"mimeType":"image/png","dataURL":"data:image/png;base64,..."}}',
