@@ -116,6 +116,7 @@ test("auth status fails for a rejected key and for an unreachable server", async
   )
   const rejected = await fake.cli(["auth", "status"])
   expect([rejected.code, rejected.json().keyAccepted, rejected.error.statusCode]).toEqual([1, false, 401])
+  expect(rejected.error.op).toBe("excalidrawAuthStatus")
   await fake.remove()
 
   fake = await excalidrawCliFake(() => {

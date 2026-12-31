@@ -30,8 +30,10 @@ export const excalidrawCliAuthStatusCommand = buildCommand({
       apiKey: apiKey === undefined ? null : excalidrawApiKeyMask(apiKey),
       ...(keyAccepted ? { note: "The key can read. Whether it may also write is not checked" } : {}),
     })
-    if (list && !list.success) return excalidrawCliFail(this, list)
-    if (!health.success) return excalidrawCliFail(this, health)
+    // The error names this check, not the request it happens to make.
+    const op = "excalidrawAuthStatus"
+    if (list && !list.success) return excalidrawCliFail(this, { ...list, op })
+    if (!health.success) return excalidrawCliFail(this, { ...health, op })
   },
   parameters: { flags: excalidrawCliConnectionFlags },
   docs: {
