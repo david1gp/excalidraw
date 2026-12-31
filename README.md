@@ -362,15 +362,9 @@ bun run deploy        # preflight: format check, lint, type check, tests and bui
 The pushed `v*` tag starts the GitHub workflow `publish.yml`. It publishes to npm only if the tag matches the version
 in `package.json`, and skips a version that is already on npm.
 
-The first time:
+Pushing a version tag makes GitHub Actions publish to npm through trusted publishing (OIDC), without an npm token.
 
-1. Publish by hand. Provenance works only in CI, so turn it off:
-   `bun run build && npm publish --access public --provenance=false`
-2. On npmjs.com, add the trusted publisher: owner `david1gp`, repository `excalidraw`, workflow `publish.yml`,
-   environment empty.
-3. Run `bun run release`. Without earlier tags it tags the current version and creates its GitHub release.
-
-After that, `bun run release [version]` is enough. A version has the form `1.2.3`. Without an argument, a `feat` commit raises the minor version and
+`bun run release [version]` creates and pushes that tag. A version has the form `1.2.3`. Without an argument, a `feat` commit raises the minor version and
 anything else the patch version. The script needs `gh`, `git cliff` and `jq`, and stops unless it is on `main` with a
 clean working tree and a new tag. It writes the version and changelog, runs the checks, commits, tags, pushes `main`
 with that tag only and creates the GitHub release. If the push fails, it prints how to undo the local commit and tag.
