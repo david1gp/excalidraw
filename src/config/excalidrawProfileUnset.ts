@@ -16,7 +16,6 @@ export async function excalidrawProfileUnset(options: {
   const config = await excalidrawConfigFileRead(options.env)
   if (!config.success) return config
 
-  // The key goes first, so a failure never leaves a stored key without its profile.
   let credentialsRemoved = false
   try {
     await unlink(credentialsPath.data)

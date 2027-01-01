@@ -28,7 +28,6 @@ export const fakeDrawing = (fields: Record<string, unknown> = {}) => ({
 
 export const fakeJson = (body: unknown, status = 200) => Response.json(body, { status })
 
-// A client whose requests are recorded and answered by `answer`, without a network.
 export function excalidrawClientFake(
   answer: (request: FakeRequest, index: number) => Response | Promise<Response>,
   options: { apiKey?: string | null; baseUrl?: string; timeoutMs?: number } = {},

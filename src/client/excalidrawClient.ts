@@ -18,7 +18,6 @@ import { type excalidrawFileGet } from "./file/excalidrawFileGet.js"
 import { type excalidrawHealthCheck } from "./health/excalidrawHealthCheck.js"
 import { type ExcalidrawClientContext } from "./request/excalidrawClientContext.js"
 
-// An operation without its first parameter, the client context.
 type Bound<T> = T extends (context: ExcalidrawClientContext, ...args: infer A) => infer R ? (...args: A) => R : never
 
 export type ExcalidrawClient = {

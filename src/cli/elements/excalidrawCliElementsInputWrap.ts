@@ -1,4 +1,3 @@
-// A bare array of elements or a single element becomes { elements }. Scenes pass unchanged.
 export function excalidrawCliElementsInputWrap(input: unknown): unknown {
   if (Array.isArray(input)) return { elements: input }
   if (typeof input !== "object" || input === null) return input

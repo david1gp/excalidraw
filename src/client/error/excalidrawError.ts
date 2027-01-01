@@ -5,6 +5,5 @@ export type ExcalidrawError = ResultErr & {
   code: ExcalidrawErrorCode
   statusCode?: number
   serverMessage?: string
-  // Set for version conflicts.
   currentVersion?: number
 }

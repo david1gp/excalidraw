@@ -1,6 +1,5 @@
 import { createResult, createResultError, type Result } from "#result"
 
-// Errors name the line number only, the line may hold a key.
 export function excalidrawEnvFileParse(text: string): Result<Record<string, string>> {
   const op = "excalidrawEnvFileParse"
   const values: Record<string, string> = {}

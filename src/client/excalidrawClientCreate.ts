@@ -26,14 +26,10 @@ import { type ExcalidrawClientContext } from "./request/excalidrawClientContext.
 import { type ExcalidrawFetch } from "./request/excalidrawFetch.js"
 
 export type ExcalidrawClientCreateOptions = {
-  // The site URL, with or without "/api".
   readonly baseUrl: string
-  // Without a key only health works.
   readonly apiKey?: string
   readonly fetch?: ExcalidrawFetch
-  // Per request. Default 30 seconds for reads, 5 minutes for writes.
   readonly timeoutMs?: number
-  // Images in scenes are only downloaded from the server itself and from these origins, e.g. a public S3 URL.
   readonly remoteFileOrigins?: readonly string[]
 }
 
@@ -41,7 +37,6 @@ export function excalidrawClientCreate(options: ExcalidrawClientCreateOptions): 
   const op = "excalidrawClientCreate"
   const baseUrl = excalidrawBaseUrlNormalize(options.baseUrl)
   if (!baseUrl.success) return excalidrawErrorCreate(op, "validation", baseUrl.errorMessage)
-  // Keeps a broken key out of HTTP headers, whose errors would echo it.
   if (options.apiKey !== undefined && !/^exd_[A-Za-z0-9_-]+$/.test(options.apiKey)) {
     return excalidrawErrorCreate(op, "validation", "The API key is invalid, it must start with exd_")
   }
@@ -54,8 +49,6 @@ export function excalidrawClientCreate(options: ExcalidrawClientCreateOptions): 
   const context: ExcalidrawClientContext = {
     baseUrl: baseUrl.data,
     apiKey: options.apiKey,
-    // Bun repeats a PUT or DELETE on its own when a reused connection drops, so none is reused. `timeout: false`
-    // turns off its limit of 5 minutes, the signal of each request is the only one. Node ignores it.
     fetch: options.fetch ?? ((url, init) => fetch(url, { ...init, keepalive: false, timeout: false } as RequestInit)),
     readTimeoutMs: options.timeoutMs ?? 30_000,
     writeTimeoutMs: options.timeoutMs ?? 300_000,

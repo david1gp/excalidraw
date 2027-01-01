@@ -3,7 +3,6 @@ import { createResult } from "#result"
 import { excalidrawErrorCreate } from "../../client/error/excalidrawErrorCreate.js"
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 
-// Reads the JSON of --file, "-" is stdin. Errors never repeat the content.
 export async function excalidrawCliInputRead(context: ExcalidrawCliContext, path: string) {
   const op = "excalidrawCliInputRead"
   const name = path === "-" ? "stdin" : path

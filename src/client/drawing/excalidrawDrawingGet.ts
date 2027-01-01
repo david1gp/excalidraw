@@ -4,7 +4,6 @@ import { excalidrawIdCheck } from "../request/excalidrawIdCheck.js"
 import { excalidrawRequestJson } from "../request/excalidrawRequestJson.js"
 import { type ExcalidrawDrawing, excalidrawDrawingSchema } from "./excalidrawDrawingSchema.js"
 
-// Returns the stored drawing, including removed elements (isDeleted) and file references.
 export async function excalidrawDrawingGet(
   context: ExcalidrawClientContext,
   id: string,

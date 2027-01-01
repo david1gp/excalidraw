@@ -5,11 +5,9 @@ import { type ExcalidrawClientContext } from "../request/excalidrawClientContext
 
 export type ExcalidrawFileTarget = {
   readonly url: string
-  // A file of the configured server: the only kind of download that gets the key.
   readonly own: boolean
 }
 
-// Decides what a file reference may download. Scene files can name any URL, so everything else is refused.
 export function excalidrawFileReferenceResolve(
   context: ExcalidrawClientContext,
   op: string,
@@ -21,7 +19,6 @@ export function excalidrawFileReferenceResolve(
   if (!(relative || /^https?:\/\//i.test(reference)) || !URL.canParse(full)) {
     return excalidrawErrorCreate(op, "validation", `Image ${JSON.stringify(fileId)} has an invalid file reference`)
   }
-  // Parsing resolves "..", also written as "%2e%2e", so the check sees the path that would be requested.
   const url = new URL(full)
   const base = new URL(context.baseUrl)
   const prefix = `${base.pathname.replace(/\/$/, "")}/api/files/`

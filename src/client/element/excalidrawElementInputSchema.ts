@@ -3,7 +3,6 @@ import * as v from "valibot"
 const number = v.nullish(v.pipe(v.number(), v.finite()))
 const string = v.nullish(v.string())
 
-// Field types as the server checks them, because its production errors carry no detail. Unknown fields are kept.
 export const excalidrawElementInputSchema = v.looseObject({
   id: v.nullish(v.pipe(v.string(), v.minLength(1), v.maxLength(200))),
   type: string,

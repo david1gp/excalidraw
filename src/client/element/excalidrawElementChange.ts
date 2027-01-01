@@ -6,7 +6,6 @@ import { type ExcalidrawResult } from "../error/excalidrawResult.js"
 import { type ExcalidrawClientContext } from "../request/excalidrawClientContext.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
 
-// Read, change, write with the version that was read, and do it again if someone else saved in between.
 export async function excalidrawElementChange(
   context: ExcalidrawClientContext,
   op: string,
@@ -23,7 +22,6 @@ export async function excalidrawElementChange(
     if (!current.success) return current
     const elements = change(current.data.elements, attempt)
     if (!elements.success) return elements
-    // Nothing left to change.
     if (elements.data === undefined) {
       const { elements: _, appState, files: stored, preview, ...drawing } = current.data
       return createResult(drawing)

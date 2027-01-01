@@ -3,8 +3,6 @@ import { createServer, type Socket } from "node:net"
 import { excalidrawClientCreate } from "../src/client/excalidrawClientCreate.js"
 import { fakeKey } from "./excalidrawClientFake.js"
 
-// Answers the first request of a connection and keeps it open. A second request on the same connection is
-// received and then dropped without an answer, which Bun would repeat on a new connection for PUT and DELETE.
 test("a dropped connection never makes a write arrive twice", async () => {
   const received: string[] = []
   const sockets = new Set<Socket>()

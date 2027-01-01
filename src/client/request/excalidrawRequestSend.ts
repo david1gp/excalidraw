@@ -8,11 +8,9 @@ export type ExcalidrawRequestSendOptions = {
   readonly op: string
   readonly method: "GET" | "POST" | "PUT" | "DELETE"
   readonly url: string
-  // Needs no key and never sends one.
   readonly anonymous?: boolean
   readonly body?: unknown
   readonly headers?: Record<string, string>
-  // Larger response bodies are refused.
   readonly maxBytes?: number
 }
 
@@ -22,7 +20,6 @@ export type ExcalidrawResponse = {
   readonly body: Uint8Array
 }
 
-// The only place that talks to the network. The key goes to the configured origin only, and redirects are not followed.
 export async function excalidrawRequestSend(
   context: ExcalidrawClientContext,
   options: ExcalidrawRequestSendOptions,
@@ -39,7 +36,6 @@ export async function excalidrawRequestSend(
 
   const isWrite = method !== "GET"
   const timeoutMs = isWrite ? context.writeTimeoutMs : context.readTimeoutMs
-  // Without an answer nobody knows whether the server got as far as saving.
   const uncertain = isWrite ? ". The change may have been applied: check before repeating it" : ""
 
   try {

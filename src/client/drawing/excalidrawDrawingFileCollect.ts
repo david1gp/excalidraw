@@ -11,11 +11,9 @@ import { type ExcalidrawDrawing } from "./excalidrawDrawingSchema.js"
 export type ExcalidrawDrawingFileCollectData = {
   readonly files: ExcalidrawFile["files"]
   readonly warnings: string[]
-  // Images that were not downloaded because their reference is not allowed.
   readonly refused: ExcalidrawError[]
 }
 
-// Downloads the images of the given elements. The server also keeps files of replaced scenes, those are left out.
 export async function excalidrawDrawingFileCollect(
   context: ExcalidrawClientContext,
   op: string,

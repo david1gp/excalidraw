@@ -1,4 +1,3 @@
-// Reads the body as a stream and stops at the limit: undefined means the body is larger.
 export async function excalidrawResponseBodyRead(
   response: Response,
   maxBytes: number,

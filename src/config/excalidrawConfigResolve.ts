@@ -17,11 +17,8 @@ export type ExcalidrawConfigResolveOptions = {
   readonly apiKey?: string
   readonly profile?: string
   readonly envFile?: string
-  // Also reads the `.env` file of this directory. Without it no file of the current directory is read.
   readonly dotEnvDirectory?: string
-  // Told about a `.env` file in `dotEnvDirectory` that is ignored.
   readonly onWarning?: (warning: string) => void
-  // Neither reads nor checks a key, for requests that need only the base URL.
   readonly skipApiKey?: boolean
   readonly env?: ExcalidrawConfigEnvironment
 }
@@ -55,7 +52,6 @@ export async function excalidrawConfigResolve(
   const config = await excalidrawConfigFileRead(env)
   if (!config.success) return config
 
-  // Precedence: option, environment, env file, `.env` file. Empty variables count as unset.
   const pick = (
     option: string | undefined,
     variable: string,
@@ -108,7 +104,6 @@ export async function excalidrawConfigResolve(
 
   const explicitKey = pick(options.apiKey, "EXCALIDRAW_API_KEY")
   if (explicitKey !== undefined) {
-    // Whoever wrote the .env file of a directory must not receive a key from elsewhere.
     if (rawBaseUrl.source === "dotEnv" && explicitKey.source !== "dotEnv") {
       return createResultError(
         op,
@@ -128,7 +123,6 @@ export async function excalidrawConfigResolve(
   if (!credentials.success) return credentials
   if (credentials.data === undefined) return createResult(resolved)
 
-  // A stored key is only sent to the origin it was stored for.
   if (profileBaseUrl === undefined) {
     return createResultError(op, `Profile "${profile.value}" has a stored key but no base URL in config.json`)
   }

@@ -7,7 +7,6 @@ import { type ExcalidrawRequestSendOptions, excalidrawRequestSend } from "./exca
 import { excalidrawResponseError } from "./excalidrawResponseError.js"
 
 export type ExcalidrawRequestJsonOptions = Omit<ExcalidrawRequestSendOptions, "url"> & {
-  // Path below "/api".
   readonly path: string
   readonly query?: Record<string, string | number | undefined>
 }
@@ -43,7 +42,6 @@ export async function excalidrawRequestJson<TSchema extends v.GenericSchema>(
   }
   const parsed = v.safeParse(schema, json)
   if (!parsed.success) {
-    // Paths only: received values could hold anything.
     const paths = parsed.issues.map((issue) => v.getDotPath(issue) ?? "(root)").join(", ")
     return excalidrawErrorCreate(options.op, "invalidResponse", `Unexpected response from the server at: ${paths}`, {
       statusCode: status,

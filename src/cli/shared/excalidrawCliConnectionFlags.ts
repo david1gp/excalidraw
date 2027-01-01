@@ -5,11 +5,9 @@ export type ExcalidrawCliConnectionFlagValues = {
   readonly baseUrl?: string
   readonly profile?: string
   readonly envFile?: string
-  // Seconds.
   readonly timeout?: number
 }
 
-// Shared by all commands that resolve a server. There is deliberately no flag for the API key.
 export const excalidrawCliConnectionFlags = {
   baseUrl: excalidrawCliTextFlag(
     "Server site URL, e.g. https://excalidraw.example.com (overrides EXCALIDRAW_BASE_URL and the profile)",

@@ -1,4 +1,3 @@
-// An estimate, good enough until the text is edited in the browser.
 export function excalidrawElementTextSize(
   text: string,
   fontSize: number,

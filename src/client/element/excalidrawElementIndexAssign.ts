@@ -3,11 +3,6 @@ import { excalidrawElementIndexKept } from "./excalidrawElementIndexKept.js"
 import { excalidrawElementRevise } from "./excalidrawElementRevise.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
 
-// Excalidraw orders elements by the fractional key `index`. An editor that finds one missing or out of order sets
-// it itself, raises the element's version and saves the drawing.
-//
-// `elements` are in the wanted order, `removed` ones keep their place. Keys that fit are kept; an element whose
-// key has to change is revised. Returns all of them sorted by key.
 export function excalidrawElementIndexAssign(
   elements: readonly ExcalidrawStoredElement[],
   removed: readonly ExcalidrawStoredElement[] = [],
@@ -34,7 +29,6 @@ export function excalidrawElementIndexAssign(
     while (end < keys.length && keys[end] === undefined) end++
     const upper = keys[end] ?? null
     let lower: string | null = keys[start - 1] ?? null
-    // New elements at the end go above the removed ones.
     if (upper === null && maxTaken !== undefined && (lower === null || maxTaken > lower)) lower = maxTaken
     const generated = generateNKeysBetween(lower, upper, end - start)
     generated.forEach((key, offset) => {

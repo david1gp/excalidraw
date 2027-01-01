@@ -14,12 +14,10 @@ import { excalidrawElementMerge } from "./excalidrawElementMerge.js"
 
 export type ExcalidrawElementUpsertData = {
   readonly drawing: ExcalidrawDrawingSummary
-  // Ids of the written elements, including generated ones.
   readonly elementIds: string[]
   readonly warnings: string[]
 }
 
-// Takes the elements and files of the scene input; its appState is ignored.
 export async function excalidrawElementUpsert(
   context: ExcalidrawClientContext,
   drawingId: string,
@@ -32,7 +30,6 @@ export async function excalidrawElementUpsert(
   if (!scene.success) return scene
   if (scene.data.elements.length === 0) return excalidrawErrorCreate(op, "validation", "No elements to upsert")
 
-  // Ids are fixed before the first attempt so that a retry writes the same elements.
   const inputs = scene.data.elements.map((element) => ({ ...element, id: element.id ?? crypto.randomUUID() }))
   const { files } = scene.data
   const inlined = files == null ? undefined : await excalidrawSceneFilesInline(context, op, files, drawingId)
@@ -51,7 +48,6 @@ export async function excalidrawElementUpsert(
         }
         byId.set(element.id, existing ? excalidrawElementMerge(existing, element) : excalidrawElementComplete(element))
       }
-      // A Map keeps the old order and appends new elements.
       return createResult(excalidrawElementIndexAssign([...byId.values()]))
     },
     inlined?.data,

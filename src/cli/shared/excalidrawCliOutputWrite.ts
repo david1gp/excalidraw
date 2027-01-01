@@ -2,8 +2,6 @@ import { randomBytes } from "node:crypto"
 import { link, lstat, realpath, rename, stat, unlink, writeFile } from "node:fs/promises"
 import { createResult, createResultError, type PromiseResult } from "#result"
 
-// Atomic: a temp file next to the target, then linked (never replaces) or renamed over it.
-// Overwriting a symlink to a regular file writes that file and keeps the link.
 export async function excalidrawCliOutputWrite(
   path: string,
   content: string | Uint8Array,

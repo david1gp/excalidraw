@@ -1,6 +1,5 @@
 import * as v from "valibot"
 
-// An element as the server returns it: only what the client relies on is checked.
 export const excalidrawStoredElementSchema = v.looseObject({
   id: v.string(),
   type: v.optional(v.string()),

@@ -1,7 +1,6 @@
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 
-// From a pipe: all of stdin. On a terminal: a prompt without echo, which always leaves the terminal as it was.
 export async function excalidrawCliKeyRead(context: ExcalidrawCliContext): PromiseResult<string> {
   const op = "excalidrawCliKeyRead"
   const { stdin } = context
@@ -27,7 +26,6 @@ export async function excalidrawCliKeyRead(context: ExcalidrawCliContext): Promi
     const key = await new Promise<string | undefined>((resolve) => {
       let typed = ""
       onData = (chunk) => {
-        // Arrow keys and paste markers arrive as escape sequences, which are no part of a key.
         // eslint-disable-next-line no-control-regex -- the escape character is what is stripped
         for (const char of chunk.toString().replace(/\u001b(\[[0-9;]*[~A-Za-z])?/g, "")) {
           if (char === "\r" || char === "\n" || char === "\u0004") return resolve(typed)

@@ -20,13 +20,11 @@ export const excalidrawCliAuthSetKeyCommand = buildCommand({
       const dotEnv = await excalidrawDotEnvRead(this.cwd)
       if (!dotEnv.success) excalidrawCliWarningsWrite(this, [dotEnv.errorMessage])
       else profile = dotEnv.data.EXCALIDRAW_PROFILE?.trim() || undefined
-      // Said before the key is asked for, because the directory chose where it goes.
       if (profile !== undefined && Object.hasOwn(config.data.profiles, profile)) {
         excalidrawCliWarningsWrite(this, [`The profile "${profile}" comes from .env in the current directory`])
       }
     }
     profile ??= config.data.defaultProfile
-    // Checked before asking, so that nobody types a key for nothing.
     if (profile === undefined || !Object.hasOwn(config.data.profiles, profile)) {
       const name = profile !== undefined && /^[A-Za-z0-9._-]+$/.test(profile) ? profile : "default"
       return excalidrawCliFail(this, {

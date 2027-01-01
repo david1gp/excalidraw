@@ -25,7 +25,6 @@ const defaultElementStyle = v.pipe(
   v.check((style) => Object.keys(style).length > 0),
 )
 
-// The server's rules for the appState values it checks. One wrong value makes it reject the whole save.
 const rules: Record<string, v.GenericSchema> = {
   defaultElementStyle: v.nullable(defaultElementStyle),
   gridSize: range(0, 1000),
@@ -59,7 +58,6 @@ const rules: Record<string, v.GenericSchema> = {
   collaborators: v.nullable(v.record(v.string(), v.unknown())),
 }
 
-// Drops the view settings the server would reject and says which.
 export function excalidrawAppStateClean(appState: Record<string, unknown>): {
   appState: Record<string, unknown>
   warnings: string[]
@@ -68,7 +66,6 @@ export function excalidrawAppStateClean(appState: Record<string, unknown>): {
   const warnings: string[] = []
   for (const [key, value] of Object.entries(appState)) {
     const rule = Object.hasOwn(rules, key) ? rules[key] : undefined
-    // For other keys the server rejects strings that are empty after removing markup.
     const accepted = rule
       ? v.is(rule, value)
       : typeof value !== "string" || value === "" || value.replace(/<[^>]*>|\p{Cc}/gu, "").trim() !== ""

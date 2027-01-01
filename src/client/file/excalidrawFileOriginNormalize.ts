@@ -1,6 +1,5 @@
 import { createResult, createResultError, type Result } from "#result"
 
-// Accepts "https://host[:port]" only. Errors never repeat the input, it may hold a password.
 export function excalidrawFileOriginNormalize(origin: string): Result<string> {
   const op = "excalidrawFileOriginNormalize"
   const message = "An allowed file origin must look like https://files.example.com, without path, query or user name"

@@ -1,7 +1,6 @@
 import * as v from "valibot"
 import { excalidrawElementInputSchema } from "../element/excalidrawElementInputSchema.js"
 
-// A .excalidraw file or a bare { elements, appState, files }.
 export const excalidrawSceneSchema = v.looseObject({
   type: v.optional(v.literal("excalidraw")),
   elements: v.array(excalidrawElementInputSchema),

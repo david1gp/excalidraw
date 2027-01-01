@@ -167,7 +167,6 @@ describe("errors", () => {
   })
 
   test("a conflict carries the current version", async () => {
-    // Someone else saves between the read and the write.
     const { client } = excalidrawClientFake((request) =>
       request.method === "GET"
         ? fakeJson(fakeDrawing())

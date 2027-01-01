@@ -10,7 +10,6 @@ export async function excalidrawDrawingListAll(
   context: ExcalidrawClientContext,
   options: ExcalidrawDrawingListAllOptions = {},
 ): Promise<ExcalidrawResult<{ drawings: ExcalidrawDrawingSummary[]; totalCount: number }>> {
-  // By id, because drawings that change while paging can show up twice.
   const drawings = new Map<string, ExcalidrawDrawingSummary>()
   let offset = 0
   while (true) {

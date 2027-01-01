@@ -1,8 +1,6 @@
 import { type ExcalidrawElementInput } from "./excalidrawElementInputSchema.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
 
-// Values that were generated or measured, not chosen: an input that replaces an element and lacks them keeps the
-// stored ones, so that it does not look changed. `stored` must be complete.
 export function excalidrawElementInherit(
   input: ExcalidrawElementInput,
   stored: ExcalidrawStoredElement,

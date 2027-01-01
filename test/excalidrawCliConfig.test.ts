@@ -74,7 +74,6 @@ test("set-key for a missing profile shows the config set command before reading 
 
 test("set-key on a terminal reads without echo and restores the terminal", async () => {
   fake = await excalidrawCliFake()
-  // Another key is stored before, so that the typed one can be told apart.
   await fake.cli(["auth", "set-key"], { stdin: "exd_otherKeyId00000_otherSecret" })
   const result = await fake.cli(["auth", "set-key"], { keys: [fakeKey, "x", "\u007f", "\r"] })
   expect(result.code).toBe(0)

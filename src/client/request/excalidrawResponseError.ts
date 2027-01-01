@@ -36,9 +36,7 @@ export function excalidrawResponseError(
   try {
     const parsed = v.safeParse(bodySchema, JSON.parse(new TextDecoder().decode(response.body)))
     if (parsed.success) body = parsed.output
-  } catch {
-    // Not JSON, for example a proxy error page. The status says enough.
-  }
+  } catch {}
   let serverMessage = body.message ?? body.error
   if (serverMessage !== undefined && context.apiKey !== undefined) {
     serverMessage = serverMessage.replaceAll(context.apiKey, "[redacted]")
@@ -46,9 +44,7 @@ export function excalidrawResponseError(
 
   let message = `The server answered ${status}`
   if (status >= 300 && status < 400) message += " (redirect): check the base URL"
-  // Without the final dot, because more sentences may follow.
   if (serverMessage !== undefined) message += `: ${serverMessage.replace(/\.+$/, "")}`
-  // A read-only key gets 401 on PUT and 403 on POST and DELETE.
   if (!request.anonymous && method !== "GET" && (status === 401 || status === 403)) {
     message += ". The API key may lack the write scope"
   }

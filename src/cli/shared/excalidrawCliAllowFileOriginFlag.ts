@@ -1,4 +1,3 @@
-// For the commands that can download images named by a scene.
 export const excalidrawCliAllowFileOriginFlag = {
   kind: "parsed",
   parse: String,

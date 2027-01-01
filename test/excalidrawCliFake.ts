@@ -9,15 +9,12 @@ import { excalidrawProfileSet } from "../src/config/excalidrawProfileSet.js"
 import { type FakeRequest, fakeKey, fakeSite } from "./excalidrawClientFake.js"
 
 export type CliRunOptions = {
-  // Text on a pipe.
   readonly stdin?: string
-  // Keystrokes on a terminal.
   readonly keys?: string[]
   readonly stdoutIsTerminal?: boolean
   readonly env?: Record<string, string>
 }
 
-// The application in process: temp home directory, injected environment and a recording fetch.
 export async function excalidrawCliFake(
   answer: (request: FakeRequest, index: number) => Response | Promise<Response> = () =>
     new Response("", { status: 500 }),
@@ -42,7 +39,6 @@ export async function excalidrawCliFake(
         isTTY: true,
         setRawMode: (mode: boolean) => {
           rawModes.push(mode)
-          // Keys arrive only after echo is off.
           if (mode) setImmediate(() => options.keys!.forEach((key) => terminal.write(key)))
         },
       })
@@ -75,10 +71,8 @@ export async function excalidrawCliFake(
       },
     })
 
-    // No output may ever contain the key.
     expect(stdout + stderr).not.toContain("testSecret")
     const code = Number(process.exitCode ?? 0)
-    // Every line on stderr is JSON, apart from the prompt of a terminal.
     const lines = stderr
       .split("\n")
       .filter((line) => line.startsWith("{"))
@@ -89,7 +83,6 @@ export async function excalidrawCliFake(
       stderr,
       bytes,
       rawModes,
-      // stdout holds nothing but one JSON value.
       json: () => JSON.parse(stdout),
       error: lines.find((line) => line.error)?.error,
       warnings: lines.flatMap((line) => (line.warning ? [line.warning as string] : [])),

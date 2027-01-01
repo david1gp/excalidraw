@@ -1,4 +1,3 @@
-// The image types the server accepts.
 export const excalidrawImageMimeTypes: readonly string[] = [
   "image/png",
   "image/jpeg",

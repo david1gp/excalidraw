@@ -8,11 +8,9 @@ import { type ExcalidrawDrawingSummary } from "./excalidrawDrawingSummarySchema.
 
 export type ExcalidrawDrawingDuplicateOptions = {
   readonly name?: string
-  // Default: the collection of the original, or unfiled if the original is in the trash.
   readonly collectionId?: string | null
 }
 
-// Copies on the client side, with the image bytes, so that the copy owns its files.
 export async function excalidrawDrawingDuplicate(
   context: ExcalidrawClientContext,
   id: string,
@@ -25,7 +23,6 @@ export async function excalidrawDrawingDuplicate(
   const collected = await excalidrawDrawingFileCollect(context, "excalidrawDrawingDuplicate", drawing, elements)
   if (!collected.success) return collected
   const { files, warnings, refused } = collected.data
-  // A copy without the image would look complete and is not.
   if (refused[0]) return refused[0]
 
   const { collaborators, ...appState } = drawing.appState

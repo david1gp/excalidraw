@@ -1,6 +1,5 @@
 import { createResult, createResultError, type Result } from "#result"
 
-// Returns the site URL without a trailing slash or "/api". Errors never repeat the input, it may hold a password.
 export function excalidrawBaseUrlNormalize(baseUrl: string): Result<string> {
   const op = "excalidrawBaseUrlNormalize"
   const text = baseUrl.trim()

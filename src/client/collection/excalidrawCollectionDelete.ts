@@ -5,7 +5,6 @@ import { type ExcalidrawClientContext } from "../request/excalidrawClientContext
 import { excalidrawIdCheck } from "../request/excalidrawIdCheck.js"
 import { excalidrawRequestJson } from "../request/excalidrawRequestJson.js"
 
-// The server moves the collection's drawings to unfiled.
 export async function excalidrawCollectionDelete(
   context: ExcalidrawClientContext,
   id: string,

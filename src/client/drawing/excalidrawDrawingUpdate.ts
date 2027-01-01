@@ -13,9 +13,7 @@ import { type ExcalidrawDrawingSummary } from "./excalidrawDrawingSummarySchema.
 
 export type ExcalidrawDrawingUpdateOptions = {
   readonly name?: string
-  // A collection id, "unfiled" (or null) or "trash".
   readonly collectionId?: string | null
-  // Replaces the scene. Needs `version` or `force`.
   readonly scene?: unknown
   readonly version?: number
   readonly force?: boolean
@@ -56,11 +54,8 @@ export async function excalidrawDrawingUpdate(
     collectionId: collectionId === "unfiled" ? null : collectionId,
     ...prepared?.data.body,
   }
-  // With `force` the write is still tied to the version just read, so that a change in between is not lost
-  // unseen: it is read again, and the new scene turns it into tombstones and higher versions.
   const maxRetries = 3
   for (let attempt = 0; ; attempt++) {
-    // The stored elements decide which versions the new ones need.
     let sceneFields: { elements: ExcalidrawStoredElement[]; version: number | undefined } | undefined
     if (prepared !== undefined) {
       const current = await excalidrawDrawingGet(context, id)

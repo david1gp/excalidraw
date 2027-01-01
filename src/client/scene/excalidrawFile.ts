@@ -1,6 +1,5 @@
 import { type ExcalidrawStoredElement } from "../element/excalidrawStoredElementSchema.js"
 
-// The content of a .excalidraw file.
 export type ExcalidrawFile = {
   readonly type: "excalidraw"
   readonly version: 2

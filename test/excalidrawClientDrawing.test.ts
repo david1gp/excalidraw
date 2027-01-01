@@ -181,7 +181,6 @@ describe("replacing a scene", () => {
   const back = { id: "back", type: "diamond", seed: 11, version: 5, versionNonce: 15, updated: 1, isDeleted: true }
   const answer = () => fakeJson(fakeDrawing({ elements: [same, changed, missing, gone, back] }))
 
-  // As in a file: other bookkeeping, and no isDeleted or seed where the user wrote none.
   const elements = [
     { id: "same", type: "rectangle", x: 1, version: 1, versionNonce: 99 },
     { id: "changed", type: "rectangle", x: 50, seed: 8, version: 6 },
@@ -213,7 +212,6 @@ describe("replacing a scene", () => {
     let stored = fakeDrawing({ elements: [same] })
     const { client, requests } = excalidrawClientFake((request) => {
       if (request.method === "GET") return fakeJson(stored)
-      // Saved by someone else between the first read and the first write.
       if (stored.version === 3)
         stored = fakeDrawing({ version: 4, elements: [{ ...same, x: 9, version: 20 }, missing] })
       if (request.body.version === stored.version) return fakeJson(stored)
@@ -223,7 +221,6 @@ describe("replacing a scene", () => {
       scene: { elements: [{ id: "same", type: "rectangle", x: 2 }] },
       force: true,
     })
-    // Saved by someone else between the first read and the first write.
     queueMicrotask(() => (stored = fakeDrawing({ version: 4, elements: [{ ...same, x: 9, version: 20 }, missing] })))
     expect((await get).success).toBe(true)
     expect(requests.map((request) => request.method)).toEqual(["GET", "PUT", "GET", "PUT"])

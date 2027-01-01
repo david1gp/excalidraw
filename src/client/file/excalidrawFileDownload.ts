@@ -12,10 +12,8 @@ export type ExcalidrawFileContent = {
   readonly mimeType: string
 }
 
-// The server's limit for one image.
 const maxBytes = 100 * 1024 * 1024
 
-// Follows redirects (S3 storage) itself, so that the key and the allowed origins are checked at every hop.
 export async function excalidrawFileDownload(
   context: ExcalidrawClientContext,
   op: string,
@@ -23,7 +21,6 @@ export async function excalidrawFileDownload(
 ): Promise<ExcalidrawResult<ExcalidrawFileContent>> {
   let url = target.url
   for (let hop = 0; hop < 5; hop++) {
-    // Only the file of the configured server gets the key, never where it redirects to.
     const anonymous = !target.own || hop > 0
     const request = { op, method: "GET", url, anonymous, maxBytes, headers: { Accept: "*/*" } } as const
     const response = await excalidrawRequestSend(context, request)

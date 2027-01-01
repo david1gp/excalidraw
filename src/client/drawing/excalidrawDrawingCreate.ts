@@ -8,9 +8,7 @@ import { type ExcalidrawDrawingSummary, excalidrawDrawingSummarySchema } from ".
 
 export type ExcalidrawDrawingCreateOptions = {
   readonly name?: string
-  // A collection id, "unfiled" (or null) or "trash".
   readonly collectionId?: string | null
-  // A parsed .excalidraw file or { elements, appState, files }. Without it the drawing is empty.
   readonly scene?: unknown
 }
 
@@ -43,7 +41,6 @@ export async function excalidrawDrawingCreate(
     excalidrawDrawingSummarySchema,
   )
   if (!created.success) return created
-  // The answer repeats the whole scene, which callers do not need back.
   const { elements, appState, files, preview, ...drawing } = created.data as Record<string, unknown>
   return createResult({ drawing: drawing as ExcalidrawDrawingSummary, warnings: prepared?.data.warnings ?? [] })
 }

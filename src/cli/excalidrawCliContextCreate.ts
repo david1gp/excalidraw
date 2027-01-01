@@ -4,9 +4,7 @@ export function excalidrawCliContextCreate(source: NodeJS.Process): ExcalidrawCl
   let cwd: string | undefined
   try {
     cwd = source.cwd()
-  } catch {
-    // The current directory is gone, so there is no .env file to read.
-  }
+  } catch {}
   return {
     cwd,
     process: source,

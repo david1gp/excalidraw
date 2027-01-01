@@ -12,11 +12,9 @@ import { type ExcalidrawSortDirection, excalidrawSortDirectionSchema } from "./e
 
 export type ExcalidrawDrawingListOptions = {
   readonly search?: string
-  // A collection id, "unfiled" (or null) or "trash". Without it: everything except the trash.
   readonly collectionId?: string | null
   readonly sortField?: ExcalidrawDrawingSortField
   readonly sortDirection?: ExcalidrawSortDirection
-  // 1 to 200, the server's default is 50.
   readonly limit?: number
   readonly offset?: number
 }

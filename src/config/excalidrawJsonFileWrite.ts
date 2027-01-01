@@ -3,7 +3,6 @@ import { chmod, mkdir, rename, unlink, writeFile } from "node:fs/promises"
 import { dirname } from "node:path"
 import { createResult, createResultError, type PromiseResult } from "#result"
 
-// Atomic and private: mode 0600 in a 0700 directory, via temp file and rename.
 export async function excalidrawJsonFileWrite(filePath: string, value: unknown): PromiseResult<void> {
   const op = "excalidrawJsonFileWrite"
   const directory = dirname(filePath)

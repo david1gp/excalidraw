@@ -22,7 +22,6 @@ describe("replacing with the same sparse scene", () => {
   })
 
   test("over stored elements without the defaults raises no version", () => {
-    // As written by a version that filled in less, and without `index`.
     const stored = inputs
       .map((input) => ({ ...input, version: 3, versionNonce: 1, updated: 1, seed: 5 }))
       .map((element) => (element.type === "text" ? { ...element, width: 24, height: 25 } : element))
@@ -51,7 +50,6 @@ describe("element order keys", () => {
       ["c", 1],
       ["a", 2],
     ])
-    // The last one to the front again: the two that stay in order keep their keys.
     const back = excalidrawElementIndexAssign([moved[2]!, moved[0]!, moved[1]!])
     expect(back.map((element) => element.version)).toEqual([3, 1, 1])
   })

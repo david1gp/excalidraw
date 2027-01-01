@@ -6,7 +6,6 @@ import { excalidrawFileDownload } from "./excalidrawFileDownload.js"
 import { excalidrawFileReferenceResolve } from "./excalidrawFileReferenceResolve.js"
 import { excalidrawImageMimeTypes } from "./excalidrawImageMimeTypes.js"
 
-// Turns a file's dataURL field (data URL, "/api/files/..." or http URL) into a real data URL.
 export async function excalidrawFileDataUrl(
   context: ExcalidrawClientContext,
   op: string,

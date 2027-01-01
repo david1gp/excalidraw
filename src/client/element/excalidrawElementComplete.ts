@@ -3,9 +3,6 @@ import { excalidrawElementTextSize } from "./excalidrawElementTextSize.js"
 import { type ExcalidrawElementInput } from "./excalidrawElementInputSchema.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
 
-// Fills in every default that Excalidraw 0.18.1 adds when it loads an element, because an open editor tab takes
-// elements over as they are. Given values stay as they are. The fractional `index` depends on the other elements,
-// see excalidrawElementIndexAssign.
 export function excalidrawElementComplete(element: ExcalidrawElementInput): ExcalidrawStoredElement {
   const random = () => Math.floor(Math.random() * 2 ** 31)
   const complete: Record<string, unknown> = {
@@ -35,7 +32,6 @@ export function excalidrawElementComplete(element: ExcalidrawElementInput): Exca
     link: element.link ?? null,
     locked: element.locked ?? false,
   }
-  // A null or absent value of the input takes the default, any other one is kept.
   const fill = (defaults: Record<string, unknown>) => {
     for (const [key, value] of Object.entries(defaults)) complete[key] ??= value
   }
@@ -44,7 +40,6 @@ export function excalidrawElementComplete(element: ExcalidrawElementInput): Exca
     const text = element.text ?? ""
     const fontSize = element.fontSize ?? 20
     const fontFamily = element.fontFamily ?? 5
-    // Like Excalidraw: a given height says which line height was meant.
     const lineHeight =
       element.lineHeight ??
       (element.height && text
@@ -62,14 +57,12 @@ export function excalidrawElementComplete(element: ExcalidrawElementInput): Exca
       containerId: null,
       autoResize: true,
     })
-    // Without a size the editor draws the text clipped away.
     complete.width = element.width ?? size.width
     complete.height = element.height ?? size.height
   }
 
   if (element.type === "arrow" || element.type === "line" || element.type === "freedraw") {
     if (element.points == null) {
-      // An arrow or line without points leaves the editor stuck on loading.
       const width = element.width ?? (element.height == null ? 100 : 0)
       const height = element.height ?? 0
       complete.points = [
@@ -91,7 +84,6 @@ export function excalidrawElementComplete(element: ExcalidrawElementInput): Exca
 
   if (element.type === "arrow" || element.type === "line") {
     fill({ startBinding: null, endBinding: null, startArrowhead: null })
-    // null is a value of its own here: an arrow without a head.
     if (complete.endArrowhead === undefined) complete.endArrowhead = element.type === "arrow" ? "arrow" : null
     if (element.type === "arrow") fill({ elbowed: false })
     for (const key of ["startBinding", "endBinding"]) {
@@ -106,7 +98,6 @@ export function excalidrawElementComplete(element: ExcalidrawElementInput): Exca
   }
 
   if (element.type === "image") {
-    // "saved" and not "pending" as after loading: the editor would set it itself and save the drawing for it.
     fill({ fileId: null, status: element.fileId ? "saved" : "pending", scale: [1, 1], crop: null })
   }
 

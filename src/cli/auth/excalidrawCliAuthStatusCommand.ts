@@ -16,10 +16,8 @@ export const excalidrawCliAuthStatusCommand = buildCommand({
     const { client, config } = created.data
 
     const health = await client.health()
-    // An error with a status code still came from a server.
     const reachable = health.success || health.statusCode !== undefined
     const list = reachable ? await client.drawings.list({ limit: 1 }) : undefined
-    // null: not known, because no key was tried or the answer says nothing about it.
     const keyAccepted = list?.success ? true : list?.statusCode === 401 || list?.statusCode === 403 ? false : null
 
     const { apiKey, ...values } = config
@@ -30,7 +28,6 @@ export const excalidrawCliAuthStatusCommand = buildCommand({
       apiKey: apiKey === undefined ? null : excalidrawApiKeyMask(apiKey),
       ...(keyAccepted ? { note: "The key can read. Whether it may also write is not checked" } : {}),
     })
-    // The error names this check, not the request it happens to make.
     const op = "excalidrawAuthStatus"
     if (list && !list.success) return excalidrawCliFail(this, { ...list, op })
     if (!health.success) return excalidrawCliFail(this, { ...health, op })

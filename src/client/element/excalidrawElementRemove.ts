@@ -7,8 +7,6 @@ import { excalidrawIdCheck } from "../request/excalidrawIdCheck.js"
 import { excalidrawElementChange } from "./excalidrawElementChange.js"
 import { excalidrawElementTombstone } from "./excalidrawElementTombstone.js"
 
-// Keeps removed elements as tombstones (isDeleted), so that open editors drop them too.
-// Bound texts of a removed element go with it.
 export async function excalidrawElementRemove(
   context: ExcalidrawClientContext,
   drawingId: string,
@@ -23,7 +21,6 @@ export async function excalidrawElementRemove(
   let boundTextIds: string[] = []
   const drawing = await excalidrawElementChange(context, op, drawingId, (elements, attempt) => {
     const live = new Set(elements.filter((element) => !element.isDeleted).map((element) => element.id))
-    // On a retry, a missing element was removed by the other save, which is what was wanted.
     const unknown = [...wanted].filter((id) => !live.has(id))
     if (attempt === 0 && unknown.length > 0) {
       const names = unknown.map((id) => `"${id}"`).join(", ")

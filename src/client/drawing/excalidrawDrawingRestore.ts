@@ -5,7 +5,6 @@ import { excalidrawDrawingGet } from "./excalidrawDrawingGet.js"
 import { excalidrawDrawingPut } from "./excalidrawDrawingPut.js"
 import { type ExcalidrawDrawingSummary } from "./excalidrawDrawingSummarySchema.js"
 
-// Takes a drawing out of the trash, by default to unfiled.
 export async function excalidrawDrawingRestore(
   context: ExcalidrawClientContext,
   id: string,

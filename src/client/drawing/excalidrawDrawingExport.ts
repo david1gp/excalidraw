@@ -30,7 +30,6 @@ export async function excalidrawDrawingExport(
   return createResult({
     file: { type: "excalidraw", version: 2, source: context.baseUrl, elements, appState, files },
     drawing,
-    // One foreign reference must not block saving a drawing.
     warnings: [...warnings, ...refused.map((error) => `${error.errorMessage}. It is missing from the export`)],
   })
 }

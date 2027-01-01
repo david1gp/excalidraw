@@ -19,7 +19,6 @@ export async function excalidrawApiKeyStore(options: {
   if (!apiKey.success) return createResultError(op, "This is not an ExcaliDash API key, it must start with exd_")
   const config = await excalidrawConfigFileRead(options.env)
   if (!config.success) return config
-  // A stored key is bound to the current origin of its profile, so the profile has to exist.
   const profileEntry = Object.hasOwn(config.data.profiles, options.profile)
     ? config.data.profiles[options.profile]
     : undefined

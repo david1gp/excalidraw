@@ -2,7 +2,6 @@ import { open } from "node:fs/promises"
 import * as v from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 
-// A missing file is not an error. Errors never repeat file content, it may hold a key.
 export async function excalidrawJsonFileRead<T>(
   filePath: string,
   schema: v.GenericSchema<unknown, T>,
@@ -14,7 +13,6 @@ export async function excalidrawJsonFileRead<T>(
   try {
     const handle = await open(filePath, "r")
     try {
-      // Windows does not report group and others permissions.
       const checkMode = options.private && (options.platform ?? process.platform) !== "win32"
       if (checkMode && ((await handle.stat()).mode & 0o077) !== 0) {
         return createResultError(op, `${filePath} is accessible by group or others, run: chmod 600 on it`)

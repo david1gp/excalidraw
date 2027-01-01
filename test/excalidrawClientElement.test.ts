@@ -5,7 +5,6 @@ const box = { id: "box", type: "rectangle", x: 1, y: 2, version: 4, versionNonce
 const label = { id: "label", type: "text", text: "Old", originalText: "Old", version: 2, width: 36, height: 25 }
 const gone = { id: "gone", type: "ellipse", version: 8, isDeleted: true }
 
-// Serves a drawing and fails the first `conflicts` writes.
 const server = (conflicts = 0, elements: (read: number) => unknown[] = () => [box, label, gone]) => {
   let reads = 0
   let writes = 0

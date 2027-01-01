@@ -6,7 +6,6 @@ import { excalidrawIdCheck } from "../request/excalidrawIdCheck.js"
 import { excalidrawRequestJson } from "../request/excalidrawRequestJson.js"
 import { excalidrawDrawingPut } from "./excalidrawDrawingPut.js"
 
-// Moves the drawing to the trash. Only `permanent` deletes it for good.
 export async function excalidrawDrawingDelete(
   context: ExcalidrawClientContext,
   id: string,

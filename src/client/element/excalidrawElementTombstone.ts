@@ -1,7 +1,6 @@
 import { excalidrawElementRevise } from "./excalidrawElementRevise.js"
 import { type ExcalidrawStoredElement } from "./excalidrawStoredElementSchema.js"
 
-// Marks the elements and their bound texts as removed and clears what points to them.
 export function excalidrawElementTombstone(
   elements: readonly ExcalidrawStoredElement[],
   wanted: ReadonlySet<string>,

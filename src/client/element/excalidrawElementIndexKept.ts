@@ -1,7 +1,4 @@
-// The positions of a longest strictly increasing run of keys (not necessarily adjacent): these can stay, so that
-// as few elements as possible get a new one. `undefined` marks a position without a usable key.
 export function excalidrawElementIndexKept(keys: readonly (string | undefined)[]): Set<number> {
-  // ends[n] is the position with the smallest key that ends a run of length n + 1.
   const ends: number[] = []
   const previous: (number | undefined)[] = []
   keys.forEach((key, position) => {

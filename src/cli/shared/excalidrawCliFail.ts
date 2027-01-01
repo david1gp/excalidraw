@@ -1,7 +1,6 @@
 import { type ExcalidrawCliContext } from "../excalidrawCliContext.js"
 import { type ExcalidrawCliErrorDetails, excalidrawCliErrorFormat } from "./excalidrawCliErrorFormat.js"
 
-// Reports a failed result. `conflictHint` says how to continue after a version conflict.
 export function excalidrawCliFail(
   context: ExcalidrawCliContext,
   error: ExcalidrawCliErrorDetails,
